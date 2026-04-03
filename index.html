@@ -1,0 +1,2179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Input & Output Devices - Presentation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #ffffff;
+            background: linear-gradient(135deg, #0f0f23 0%, #1a1a2e 50%, #16213e 100%);
+        }
+
+        /* Navigation */
+        nav {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            padding: 0.8rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 200;
+            box-shadow: none;
+            border:none;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: flex-start;
+            align-items: center;
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 1rem;
+            position: relative;
+        }
+
+        .nav-logo {
+            display: none;
+        }
+
+        .nav-toggle {
+            right: 1rem;
+        }
+
+        nav ul {
+            list-style: none;
+            display: none;
+            position: absolute;
+            top: 100%;
+            right: 1rem;
+            width: 240px;
+            flex-direction: column;
+            background: rgba(10, 15, 35, 0.82);
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 12px;
+            margin: 0;
+            padding: 0.75rem 0;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.35);
+            z-index: 1000;
+            backdrop-filter: blur(6px);
+        }
+
+        nav ul.open {
+            display: flex;
+        }
+
+        nav li {
+            width: 100%;
+            text-align: left;
+            margin: 0.25rem 0;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+            cursor: pointer;
+            font-size: 1rem;
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            display: block;
+            width: 100%;
+        }
+
+        nav li {
+            width: 100%;
+            text-align: center;
+            margin: 0.25rem 0;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+            cursor: pointer;
+            font-size: 1rem;
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            display: block;
+            width: 100%;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: #1a1a1a;
+            background: #ffffff24;
+            box-shadow: inset 0 0 0 2px rgba(0,0,0,0.1);
+        }
+
+        .nav-toggle {
+            display: block;
+            width: 30px;
+            height: 24px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: 8px;
+            transition: 0.3s;
+            position: absolute;
+            right: 1rem;
+            top: 0.8rem;
+            z-index: 1100;
+        }
+
+        .nav-toggle:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-toggle::before,
+        .nav-toggle::after,
+        .nav-toggle span {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 2px;
+            background: white;
+            transition: 0.3s;
+            left: 5px;
+        }
+
+        .nav-toggle::before {
+            top: 6px;
+        }
+
+        .nav-toggle span {
+            top: 11px;
+        }
+
+        .nav-toggle::after {
+            top: 16px;
+        }
+
+        .nav-toggle.open::before {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+
+        .nav-toggle.open span {
+            opacity: 0;
+        }
+
+        .nav-toggle.open::after {
+            transform: rotate(-45deg) translate(7px, -6px);
+        }
+
+        /* Sections */
+        section {
+            display: none !important;
+            min-height: 100vh;
+            padding: 4rem 3rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        section.active {
+            display: block !important;
+        }
+
+        /* Home Page */
+        #home {
+            background: linear-gradient(135deg, #0f0f23 0%, #1a1a2e 50%, #16213e 100%);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        #home::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(102, 126, 234, 0.2) 0%, rgba(102, 126, 234, 0) 70%);
+            border-radius: 50%;
+            animation: float 8s ease-in-out infinite;
+        }
+
+        #home::after {
+            content: '';
+            position: absolute;
+            bottom: -20%;
+            left: -5%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(118, 75, 162, 0.2) 0%, rgba(118, 75, 162, 0) 70%);
+            border-radius: 50%;
+            animation: float 10s ease-in-out infinite reverse;
+        }
+
+        #home.active {
+            display: flex;
+        }
+
+        .home-content {
+            position: relative;
+            z-index: 10;
+            animation: slideInCenter 1s ease-out;
+        }
+
+        .home-content h1 {
+            font-size: 5.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            font-weight: 900;
+            letter-spacing: 2px;
+            animation: slideDown 0.8s ease-out;
+        }
+
+        .home-content p {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+            font-weight: 500;
+            animation: fadeInUp 1s ease-out 0.2s both;
+        }
+
+        .home-content button {
+            background: #5c668e;
+            color: #ffffff;
+            border: none;
+            padding: 1.3rem 3rem;
+            font-size: 1.4rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+            box-shadow: 0 10px 100px rgba(255, 255, 255, 0.3);
+            animation: slideUp 1s ease-out 0.4s both;
+        }
+
+        .home-content button:hover {
+            background: white;
+            color: #0f0f23;
+            transform: scale(1.08);
+            box-shadow: 0 10px 100px rgba(255, 215, 0, 0.5);
+        }
+
+        .home-icons {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .icon-item {
+            color: #d0d0d0;
+            position: absolute;
+            font-size: 4rem;
+            opacity: 0.4;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .icon-item:nth-child(1) { top: 15%; left: 5%; animation-delay: 0s; font-size: 3.5rem; }
+        .icon-item:nth-child(2) { top: 13%; right: 6%; animation-delay: 1s; font-size: 3.8rem; } /*MOUSE OK*/
+        .icon-item:nth-child(3) { bottom: 47%; left: 20%; animation-delay: 2s; font-size: 4rem; } /*RADIO*/
+        .icon-item:nth-child(4) { bottom: 20%; right: 5%; animation-delay: 1.5s; font-size: 3.7rem; } /*SPEKER*/
+        .icon-item:nth-child(5) { top: 53%; left: 4%; animation-delay: 0.5s; font-size: 3.9rem; }  /*PRINTER OK */
+        .icon-item:nth-child(6) { top: 40%; right: 0%; animation-delay: 2.5s; font-size: 3.6rem; } /*PHONE*/
+        .icon-item:nth-child(7) { top: 66%; left: 45%; animation-delay: 1.2s; font-size: 3.5rem; } /*LAP*/
+        .icon-item:nth-child(8) { bottom: 40%; right: 20%; animation-delay: 0.8s; font-size: 3.8rem; } /*MONITOR*/
+        .icon-item:nth-child(9) { bottom: 55%; left: 0%; animation-delay: 1.7s; font-size: 3.6rem; } /*SETTINGS*/
+        .icon-item:nth-child(10) { bottom: 10%; left: 28%; animation-delay: 2.2s; font-size: 3.7rem; } /*PLUG*/
+        .icon-item:nth-child(11) { bottom: 10%; left: 66%; animation-delay: 0.3s; font-size: 3.9rem; } /*ANTTANA*/
+        .icon-item:nth-child(12) { top: 75%; left: 12%; animation-delay: 1.8s; font-size: 4rem; } /*CONSOL*/
+
+        
+        .tech-grid {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            opacity: 0.05;
+            z-index: 0;
+            background-image: 
+                linear-gradient(0deg, transparent 24%, rgba(102, 126, 234, 0.3) 25%, rgba(102, 126, 234, 0.3) 26%, transparent 27%, transparent 74%, rgba(102, 126, 234, 0.3) 75%, rgba(102, 126, 234, 0.3) 76%, transparent 77%, transparent),
+                linear-gradient(90deg, transparent 24%, rgba(102, 126, 234, 0.3) 25%, rgba(102, 126, 234, 0.3) 26%, transparent 27%, transparent 74%, rgba(102, 126, 234, 0.3) 75%, rgba(102, 126, 234, 0.3) 76%, transparent 77%, transparent);
+            background-size: 60px 60px;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-30px); }
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInCenter {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Content Sections */
+        h2 {
+            color: #00d4ff;
+            font-size: 3.2rem;
+            margin-bottom: 2rem;
+            border-bottom: 4px solid #ff6b6b;
+            padding-bottom: 1rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-shadow: 0 0 10px rgba(0, 212, 255, 0.5);
+        }
+
+        h3 {
+            color: #ff6b6b;
+            font-size: 2.3rem;
+            margin-top: 2rem;
+            margin-bottom: 1.2rem;
+            font-weight: 600;
+        }
+
+        h4 {
+            color: #00d4ff;
+            font-size: 1.7rem;
+            margin-top: 1.5rem;
+            margin-bottom: 0.8rem;
+            font-weight: 600;
+        }
+
+        p {
+            margin-bottom: 1.2rem;
+            line-height: 1.9;
+            font-size: 1.25rem;
+            color: #e0e0e0;
+        }
+
+        /* Grid for devices */
+        .device-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2.5rem;
+            margin: 2.5rem 0;
+        }
+
+        .device-card {
+            background: linear-gradient(135deg, #1e1e2f 0%, #2a2a4a 100%);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 6px 25px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .device-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 40px rgba(0, 212, 255, 0.3);
+            border-color: #00d4ff;
+        }
+
+        .device-card img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+
+        .device-card-content {
+            padding: 2rem;
+            background: linear-gradient(135deg, #1e1e2f 0%, #2a2a4a 100%);
+        }
+
+        .device-card h4 {
+            margin-top: 0;
+            color: #00d4ff;
+            font-size: 1.8rem;
+        }
+
+        .device-card p {
+            font-size: 1.1rem;
+            margin: 0;
+            color: #b0b0b0;
+        }
+
+        /* Hover popup for device details */
+        .device-card {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .device-popup {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px);
+            transition: all 0.3s ease;
+            border: 2px solid #00d4ff;
+            box-shadow: 0 8px 25px rgba(0, 212, 255, 0.3);
+            overflow-y: auto;
+        }
+
+        .device-card:hover .device-popup {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .device-card:hover .device-card-content {
+            opacity: 0;
+            transform: translateY(-10px);
+        }
+
+        .device-popup h4 {
+            color: #00d4ff;
+            margin-bottom: 1rem;
+            font-size: 1.4rem;
+        }
+
+        .device-popup p {
+            margin-bottom: 0.8rem;
+            line-height: 1.5;
+        }
+
+        .device-popup ul {
+            margin: 0.5rem 0;
+            padding-left: 1.2rem;
+        }
+
+        .device-popup li {
+            margin-bottom: 0.3rem;
+            color: #b0b0b0;
+        }
+
+        /* Computer System Model */
+        .system-model {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            margin: 2.5rem 0;
+        }
+
+        .model-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 2.5rem;
+            border-radius: 15px;
+            text-align: center;
+            color: white;
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+            transition: 0.3s;
+            border: 2px solid rgba(255,255,255,0.2);
+        }
+
+        .model-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 35px rgba(102, 126, 234, 0.4);
+        }
+
+        .model-box h4 {
+            color: white;
+            margin-top: 0;
+            font-size: 1.9rem;
+        }
+
+        .model-box p {
+            font-size: 1.15rem;
+            margin: 0;
+            color: rgba(255,255,255,0.95);
+        }
+
+        /* Examples */
+        .examples {
+            background: linear-gradient(135deg, #2a2a4a 0%, #1e1e2f 100%);
+            padding: 2rem;
+            border-radius: 12px;
+            margin: 1.8rem 0;
+            border-left: 6px solid #00d4ff;
+            box-shadow: 0 4px 15px rgba(0, 212, 255, 0.1);
+        }
+
+        .examples ul {
+            margin-left: 2.5rem;
+            font-size: 1.3rem;
+            line-height: 2;
+        }
+
+        .examples li {
+            margin: 1rem 0;
+            line-height: 1.9;
+            color: #e0e0e0;
+        }
+
+        /* Evolution Section */
+        .evolution-timeline {
+            margin: 2.5rem 0;
+            padding: 2rem;
+            background: linear-gradient(135deg, #1e1e2f 0%, #2a2a4a 100%);
+            border-radius: 12px;
+            border: 2px solid #00d4ff;
+        }
+
+        .evolution-item {
+            margin: 2rem 0;
+            padding: 2rem;
+            background: linear-gradient(135deg, #2a2a4a 0%, #1e1e2f 100%);
+            border-left: 6px solid #ff6b6b;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            display: grid;
+            grid-template-columns: 140px 1fr;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .evolution-item img {
+            width: 130px;
+            height: 130px;
+            border-radius: 10px;
+            object-fit: cover;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.3);
+            border: 2px solid #00d4ff;
+        }
+
+        .evolution-item h4 {
+            color: #ff6b6b;
+            font-size: 1.8rem;
+            margin-top: 0;
+        }
+
+        .evolution-item p {
+            margin: 0.5rem 0;
+            font-size: 1.15rem;
+            color: #e0e0e0;
+        }
+
+        @media (max-width: 768px) {
+            .evolution-item {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .evolution-item img {
+                margin: 0 auto;
+            }
+        }
+
+        /* Team Section */
+        #team {
+            background: #314562;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(280px, 1fr));
+            gap: 2rem;
+            margin: 2.5rem 0;
+            justify-items: center;
+            justify-content: center;
+            max-width: 1100px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        @media (max-width: 950px) {
+            .team-grid {
+                grid-template-columns: repeat(2, minmax(280px, 1fr));
+            }
+        }
+
+        @media (max-width: 640px) {
+            .team-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .team-member {
+            background: linear-gradient(135deg, #2a2a4a 0%, #1e1e2f 100%);
+            padding: 2.5rem;
+            border-radius: 15px;
+            box-shadow: 0 6px 25px rgba(0,0,0,0.2);
+            text-align: center;
+            border-top: 5px solid #00d4ff;
+            transition: 0.3s;
+            position: relative;
+            overflow: hidden;
+            width: 300px;
+            height: 220px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .team-member::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 212, 255, 0.1), transparent);
+            transition: left 0.5s;
+        }
+
+        .team-member:hover::before {
+            left: 100%;
+        }
+
+        .team-member:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 40px rgba(0, 212, 255, 0.25);
+        }
+
+        .team-member h4 {
+            color: #00d4ff;
+            margin-top: 0;
+            font-size: 1.6rem;
+        }
+
+        .team-member p {
+            color: #ff6b6b;
+            font-weight: bold;
+            margin: 0.5rem 0;
+            font-size: 1.15rem;
+        }
+
+        /* Advantages List */
+        .advantages-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin: 2.5rem 0;
+        }
+
+        .advantage-item {
+            background: linear-gradient(135deg, #2a2a4a 0%, #1e1e2f 100%);
+            padding: 2rem;
+            border-radius: 12px;
+            border-left: 6px solid #00d4ff;
+            box-shadow: 0 4px 15px rgba(0, 212, 255, 0.12);
+            transition: 0.3s;
+        }
+
+        .advantage-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 212, 255, 0.2);
+        }
+
+        .advantage-item h4 {
+            color: #00d4ff;
+            margin-top: 0;
+            font-size: 1.7rem;
+        }
+
+        .advantage-item p {
+            font-size: 1.1rem;
+            color: #b0b0b0;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            nav li {
+                margin: 5px 0;
+            }
+
+            .home-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .home-content p {
+                font-size: 1.1rem;
+            }
+
+            .system-model {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            section {
+                padding: 2rem 1rem;
+            }
+
+            h2 {
+                font-size: 2rem;
+            }
+
+            h3 {
+                font-size: 1.8rem;
+            }
+
+            h4 {
+                font-size: 1.4rem;
+            }
+
+            p {
+                font-size: 1rem;
+            }
+
+            .device-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .advantages-list {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .section-nav {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .nav-btn {
+                width: 100%;
+            }
+
+            @media (max-width: 600px) {
+                .system-model {
+                    grid-template-columns: 1fr;
+                }
+
+                .home-content h1 {
+                    font-size: 2rem;
+                }
+
+                .home-content p {
+                    font-size: 1rem;
+                }
+
+                section {
+                    padding: 1.5rem 0.5rem;
+                }
+
+                h2 {
+                    font-size: 1.8rem;
+                }
+
+                h3 {
+                    font-size: 1.6rem;
+                }
+
+                .examples ul {
+                    font-size: 1.1rem;
+                }
+
+                .icon-item {
+                    font-size: 2rem;
+                }
+            }
+        }
+
+        /* Smart Devices Section - Mobile Specific */
+        @media (max-width: 768px) {
+            #smart div[style*="grid-template-columns: 1fr 1fr"] {
+                grid-template-columns: 1fr !important;
+            }
+
+            #smart .device-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            #smart h3 {
+                font-size: 1.6rem;
+                margin-top: 2rem;
+            }
+
+            #smart p {
+                font-size: 1rem;
+            }
+
+            #smart .examples ul {
+                font-size: 1.1rem;
+            }
+        }
+
+        /* Smart Devices Section - Desktop (keep as is) */
+        @media (min-width: 769px) {
+            #smart div[style*="grid-template-columns: 1fr 1fr"] {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        /* Print Styles */
+        @media print {
+            nav {
+                position: static;
+            }
+
+            section {
+                display: block !important;
+                page-break-after: always;
+                min-height: auto;
+            }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        .page-progress {
+            height: 3px;
+            background: rgba(255,255,255,0.15);
+            width: 100%;
+            position: sticky;
+            top: 70px;
+            z-index: 199;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.25);
+        }
+
+        .page-progress #progress-bar {
+            height: 3px;
+            width: 0;
+            background: linear-gradient(90deg, #ffd700, #f9a825, #667eea);
+            transition: width 0.2s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Section Navigation Buttons */
+        .section-nav {
+            display: flex;
+            justify-content: space-between;
+            gap: 2rem;
+            margin-top: 4rem;
+            padding-top: 2rem;
+            border-top: 2px solid #00d4ff;
+        }
+
+        .nav-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 1rem 2.5rem;
+            font-size: 1.1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.5);
+            background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+        }
+
+        .nav-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .nav-btn:disabled:hover {
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <button class="nav-toggle" aria-label="Toggle navigation" onclick="toggleNav()"><span></span></button>
+            <ul id="nav-links">
+                <li><a onclick="showSection('home')">Home</a></li>
+                <li><a onclick="showSection('hardware')">Computer Hardware</a></li>
+                <li><a onclick="showSection('system')">System Model</a></li>
+                <li><a onclick="showSection('input')">Input Devices</a></li>
+                <li><a onclick="showSection('output')">Output Devices</a></li>
+                <li><a onclick="showSection('smart')">Smart Devices</a></li>
+                <li><a onclick="showSection('future')">Future Tech</a></li>
+                <li><a onclick="showSection('advantages')">Advantages</a></li>
+                <li><a onclick="showSection('conclusion')">Conclusion</a></li>
+                <li><a onclick="showSection('team')">Team</a></li>
+            </ul>
+        </div>
+    </nav>
+    <div class="page-progress"><div id="progress-bar"></div></div>
+
+    <!-- Home Page -->
+    <section id="home" class="active">
+        <div class="tech-grid"></div>
+        <div class="home-icons">
+            <div class="icon-item">⌨️</div>
+            <div class="icon-item">🖱️</div>
+            <div class="icon-item">📺</div>
+            <div class="icon-item">🔊</div>
+            <div class="icon-item">🖨️</div>
+            <div class="icon-item">📱</div>
+            <div class="icon-item">💻</div>
+            <div class="icon-item">🖥️</div>
+            <div class="icon-item">⚙️</div>
+            <div class="icon-item">🔌</div>
+            <div class="icon-item">📡</div>
+            <div class="icon-item">🎮</div>
+        </div>
+        
+        <div class="home-content">
+            <h1>Input & Output Devices</h1>
+            <p>Understanding Computer Hardware Communication</p>
+            <p style="font-size: 1.2rem; margin-top: 2rem;">A Comprehensive Presentation</p>
+            <button onclick="showSection('hardware')">Start Presentation →</button>
+        </div>
+    </section>
+
+    <!-- What is Computer Hardware -->
+    <section id="hardware" class="fade-in">
+        <h2>What is Computer Hardware?</h2>
+        
+        <p>
+            Computer hardware refers to the physical components and devices that make up a computer system. 
+            These are the tangible parts that you can touch and see, as opposed to software, which consists 
+            of programs and data.
+        </p>
+
+        <h3>Main Categories of Hardware:</h3>
+        <div class="examples">
+            <ul>
+                <li><strong>Input Devices :</strong> Allow users to send information to the computer</li>
+                <li><strong>Processing Units :</strong> CPU and other components that process data</li>
+                <li><strong>Output Devices :</strong> Display results and information to the user</li>
+                <li><strong>Storage Devices :</strong> Store data for later use</li>
+                <li><strong>Motherboard :</strong> Connects all components together</li>
+                <li><strong>Power Supply :</strong> Provides electrical power to the system</li>
+            </ul>
+        </div>
+
+        <h3>Why Hardware Matters:</h3>
+        <p>
+            Hardware is essential because it is the bridge between the user and the computer software. 
+            Input devices capture our commands and data, the processor handles it, and output devices 
+            display the results in a format we can understand.
+        </p>
+        <div class="section-nav">
+            <button class="nav-btn prev-btn" onclick="prevSection()">← Previous</button>
+            <button class="nav-btn next-btn" onclick="nextSection()">Next →</button>
+        </div>
+    </section>
+
+    <!-- Computer System Model -->
+    <section id="system" class="fade-in">
+        <h2>Computer System Model</h2>
+        
+        <p>
+            The fundamental computer system model consists of four main components that work together 
+            to process information:
+        </p>
+
+        <div class="system-model">
+            <div class="model-box">
+                <h4>📥 INPUT</h4>
+                <p>User provides data and commands through input devices</p>
+            </div>
+            <div class="model-box">
+                <h4>⚙️ PROCESS</h4>
+                <p>CPU processes the input data according to programs</p>
+            </div>
+            <div class="model-box">
+                <h4>📤 OUTPUT</h4>
+                <p>Results are displayed through output devices</p>
+            </div>
+            <div class="model-box">
+                <h4>💾 STORAGE</h4>
+                <p>Data is saved for future access and use</p>
+            </div>
+        </div>
+
+        <img id="systemImage" src="components_of_computer.jpg" alt="Computer System Model" style="width: 100%; max-width: 600px; margin: 2rem auto; display: block; border-radius: 12px; box-shadow: 0 6px 25px rgba(0,0,0,0.3); cursor: pointer;" onclick="toggleSystemImage()">
+
+        <h3>How They Work Together:</h3>
+        <div class="examples">
+            <p><strong>Example:</strong> When you type a letter in a word processor:</p>
+            <ul>
+                <li><strong>INPUT :</strong> Keyboard detects your keystrokes</li>
+                <li><strong>PROCESS :</strong> CPU processes each character</li>
+                <li><strong>OUTPUT :</strong> Monitor displays the text you typed</li>
+                <li><strong>STORAGE :</strong> Your document is saved to disk</li>
+            </ul>
+        </div>
+
+        <h3>The Evolution From Wired to Wireless:</h3>
+        <div class="evolution-timeline">
+            <div class="evolution-item">
+                <img src="Legacy Ports.jpg" alt="Old Ports">
+                <div>
+                    <h4>🔌 Legacy Ports (1980s-2000s)</h4>
+                    <p><strong>Serial Ports & Parallel Ports :</strong> These were the earliest methods of connecting peripherals. 
+                    Data was transferred one bit at a time (serial) or multiple bits in parallel. These large ports required physical cables.</p>
+                    <p><strong>USB Ports :</strong> Introduced in 1996, USB revolutionized connections with faster data transfer and power delivery through a single standardized cable.</p>
+                </div>
+            </div>
+            <div class="evolution-item">
+                <img src="wireless.avif" alt="Wireless Evolution">
+                <div>
+                    <h4>📡 Wireless Evolution (2000s-Present)</h4>
+                    <p><strong>Infrared :</strong> Early wireless technology used light-based communication, limited by line-of-sight requirements.</p>
+                    <p><strong>Bluetooth :</strong> Introduced in 1999, provides short-range wireless communication perfect for peripherals like mice and headphones.</p>
+                    <p><strong>WiFi :</strong> Enables long-range wireless data transfer, eliminating the need for cables entirely.</p>
+                    <p><strong>Modern Wireless :</strong> Today's devices use a combination of Bluetooth, WiFi, and proprietary wireless protocols.</p>
+                </div>
+            </div>
+        </div>
+        <div class="section-nav">
+            <button class="nav-btn prev-btn" onclick="prevSection()">← Previous</button>
+            <button class="nav-btn next-btn" onclick="nextSection()">Next →</button>
+        </div>
+    </section>
+
+    <!-- What is Input Devices -->
+    <section id="input" class="fade-in">
+        <h2>What Are Input Devices?</h2>
+        
+        <h3>Definition:</h3>
+        <p>
+            Input devices are hardware components that allow users to communicate with and control the computer. 
+            They capture data and commands from the user and send them to the processing unit.
+        </p>
+
+        <h3>Characteristics of Input Devices:</h3>
+        <div class="examples">
+            <ul>
+                <li>Convert physical actions into digital signals</li>
+                <li>Allow user interaction and control over the computer</li>
+                <li>Can be wired or wireless</li>
+                <li>Range from simple to complex in functionality</li>
+                <li>Essential for human-computer interaction</li>
+            </ul>
+        </div>
+
+        <h3>Common Examples of Input Devices:</h3>
+        <div class="device-grid">
+            <div class="device-card">
+                <img src="keyboard.webp" alt="Keyboard">
+                <div class="device-card-content">
+                    <h4>🎹 Keyboard</h4>
+                    <p>Primary input device for text and command entry</p>
+                </div>
+                <div class="device-popup">
+                    <h4>🎹 Keyboard</h4>
+                    <p><strong>Description:</strong> A keyboard is the primary input device used to enter text, numbers, and commands into a computer.</p>
+                    <p><strong>Main Components:</strong></p>
+                    <ul>
+                        <li>Keys arranged in QWERTY layout</li>
+                        <li>Function keys for special commands</li>
+                        <li>Numeric keypad for numbers</li>
+                        <li>Switches/mechanical sensors under keys</li>
+                    </ul>
+                    <p><strong>Types:</strong></p>
+                    <ul>
+                        <li>Mechanical keyboards (gaming)</li>
+                        <li>Membrane keyboards (office)</li>
+                        <li>Wireless keyboards</li>
+                        <li>Virtual keyboards (on-screen)</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="device-card">
+                <img src="mouse.webp" alt="Mouse">
+                <div class="device-card-content">
+                    <h4>🖱️ Mouse</h4>
+                    <p>Pointing device for cursor control and selection</p>
+                </div>
+                <div class="device-popup">
+                    <h4>🖱️ Mouse</h4>
+                    <p><strong>Description:</strong> A mouse is a pointing device that controls the cursor position and allows selection of items on the screen.</p>
+                    <p><strong>Main Components:</strong></p>
+                    <ul>
+                        <li>Optical or laser sensor</li>
+                        <li>Left and right click buttons</li>
+                        <li>Scroll wheel</li>
+                        <li>Wireless transmitter or USB cable</li>
+                    </ul>
+                    <p><strong>Types:</strong></p>
+                    <ul>
+                        <li>Mechanical mouse (ball-based)</li>
+                        <li>Optical mouse (LED-based)</li>
+                        <li>Trackpad (laptop)</li>
+                        <li>Gaming mouse (high precision)</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="device-card">
+                <img src="SCANER.jpg" alt="Scanner">
+                <div class="device-card-content">
+                    <h4>📠 Scanner</h4>
+                    <p>Converts physical documents to digital format</p>
+                </div>
+                <div class="device-popup">
+                    <h4>📠 Scanner</h4>
+                    <p><strong>Description:</strong> A scanner converts physical documents and images into digital format that computers can process.</p>
+                    <p><strong>Main Components:</strong></p>
+                    <ul>
+                        <li>Light source (for illumination)</li>
+                        <li>Mirrors and lenses</li>
+                        <li>CCD or CMOS sensor</li>
+                        <li>USB connection</li>
+                    </ul>
+                    <p><strong>Types:</strong></p>
+                    <ul>
+                        <li>Flatbed scanner (documents)</li>
+                        <li>Sheet-fed scanner (single sheets)</li>
+                        <li>Handheld scanner (portable)</li>
+                        <li>3D scanner (objects)</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="device-card">
+                <img src="microphones.jpg" alt="Microphone">
+                <div class="device-card-content">
+                    <h4>🎤 Microphone</h4>
+                    <p>Captures audio for recording and communication</p>
+                </div>
+                <div class="device-popup">
+                    <h4>🎤 Microphone</h4>
+                    <p><strong>Description:</strong> A microphone converts sound waves into electrical signals that can be recorded or transmitted.</p>
+                    <p><strong>Main Components:</strong></p>
+                    <ul>
+                        <li>Diaphragm (vibrates with sound)</li>
+                        <li>Coil and magnet system</li>
+                        <li>Audio output jack</li>
+                        <li>Amplifier circuit</li>
+                    </ul>
+                    <p><strong>Types:</strong></p>
+                    <ul>
+                        <li>Dynamic microphone (robust)</li>
+                        <li>Condenser microphone (sensitive)</li>
+                        <li>Lavalier microphone (hands-free)</li>
+                        <li>Wireless microphone</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="device-card">
+                <img src="webcam.webp" alt="Webcam">
+                <div class="device-card-content">
+                    <h4>📹 Webcam</h4>
+                    <p>Captures video for conferencing and recording</p>
+                </div>
+                <div class="device-popup">
+                    <h4>📹 Webcam</h4>
+                    <p><strong>Description:</strong> A webcam captures video and still images, enabling video conferencing and video recording.</p>
+                    <p><strong>Main Components:</strong></p>
+                    <ul>
+                        <li>CMOS or CCD image sensor</li>
+                        <li>Lens assembly</li>
+                        <li>USB connector</li>
+                        <li>Built-in microphone</li>
+                    </ul>
+                    <p><strong>Specifications:</strong></p>
+                    <ul>
+                        <li>Resolution: 720p - 4K</li>
+                        <li>Frame rate: 30fps - 120fps</li>
+                        <li>Field of view: 60° - 120°</li>
+                        <li>Auto-focus capability</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="device-card">
+                <img src="touch screen.jpg" alt="Touch Screen">
+                <div class="device-card-content">
+                    <h4>📱 Touch Screen</h4>
+                    <p>Allows direct interaction through touch input</p>
+                </div>
+                <div class="device-popup">
+                    <h4>📱 Touch Screen</h4>
+                    <p><strong>Description:</strong> A touch screen is an input device that allows users to interact with a computer by touching the screen.</p>
+                    <p><strong>Main Components:</strong></p>
+                    <ul>
+                        <li>Sensitive overlay on display</li>
+                        <li>Touch controller circuit</li>
+                        <li>Firmware for gesture recognition</li>
+                        <li>Glass or plastic protective layer</li>
+                    </ul>
+                    <p><strong>Types:</strong></p>
+                    <ul>
+                        <li>Resistive touch (pressure-based)</li>
+                        <li>Capacitive touch (finger-based)</li>
+                        <li>Infrared touch</li>
+                        <li>Multi-touch technology</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- New Input Devices -->
+            <div class="device-card">
+                <img src="joysticks.jpg" alt="Joystick">
+                <div class="device-card-content">
+                    <h4>🕹️ Joystick</h4>
+                    <p>Input device for controlling movement in games and simulations</p>
+                </div>
+                <div class="device-popup">
+                    <h4>🕹️ Joystick</h4>
+                    <p><strong>Description:</strong> A joystick is an input device used for controlling the movement of the cursor or a character in games and simulations.</p>
+                    <p><strong>Main Components:</strong></p>
+                    <ul>
+                        <li>Handle/grip for user control</li>
+                        <li>Base with pivot mechanism</li>
+                        <li>Buttons and triggers</li>
+                        <li>Potentiometers for position sensing</li>
+                        <li>USB or game port connection</li>
+                    </ul>
+                    <p><strong>Types:</strong></p>
+                    <ul>
+                        <li>Analog joysticks (variable positioning)</li>
+                        <li>Digital joysticks (directional only)</li>
+                        <li>Flight simulator joysticks</li>
+                        <li>Arcade gaming joysticks</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="device-card">
+                <img src="light pen.jpg" alt="Light Pen">
+                <div class="device-card-content">
+                    <h4>✏️ Light Pen</h4>
+                    <p>Pointing device using light-sensitive tip for screen selection</p>
+                </div>
+                <div class="device-popup">
+                    <h4>✏️ Light Pen</h4>
+                    <p><strong>Description:</strong> A light pen is a pointing device that uses a light-sensitive tip to select objects on a display screen.</p>
+                    <p><strong>Main Components:</strong></p>
+                    <ul>
+                        <li>Photosensitive tip</li>
+                        <li>Electronic circuitry</li>
+                        <li>Cable connection to computer</li>
+                        <li>Button for selection</li>
+                    </ul>
+                    <p><strong>Types:</strong></p>
+                    <ul>
+                        <li>Basic light pens</li>
+                        <li>Pressure-sensitive light pens</li>
+                        <li>Wireless light pens</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="device-card">
+                <img src="MICR.jpg" alt="MICR">
+                <div class="device-card-content">
+                    <h4>💳 MICR</h4>
+                    <p>Magnetic ink character reader for banking documents</p>
+                </div>
+                <div class="device-popup">
+                    <h4>💳 MICR</h4>
+                    <p><strong>Description:</strong> MICR (Magnetic Ink Character Recognition) is a technology used to read characters printed with magnetic ink, commonly used in banking for check processing.</p>
+                    <p><strong>Main Components:</strong></p>
+                    <ul>
+                        <li>Magnetic read head</li>
+                        <li>Document transport mechanism</li>
+                        <li>Character recognition software</li>
+                        <li>Magnetic ink detection sensors</li>
+                    </ul>
+                    <p><strong>Types:</strong></p>
+                    <ul>
+                        <li>E13B font (used in US)</li>
+                        <li>CMC7 font (used in Europe)</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="device-card">
+                <img src="OMR.webp" alt="OMR">
+                <div class="device-card-content">
+                    <h4>📝 OMR</h4>
+                    <p>Optical mark recognition for forms and surveys</p>
+                </div>
+                <div class="device-popup">
+                    <h4>📝 OMR</h4>
+                    <p><strong>Description:</strong> OMR (Optical Mark Recognition) is a technology that reads marks made on special forms, used for surveys, tests, and ballots.</p>
+                    <p><strong>Main Components:</strong></p>
+                    <ul>
+                        <li>Optical scanner</li>
+                        <li>Mark detection software</li>
+                        <li>Form alignment guides</li>
+                        <li>Image processing algorithms</li>
+                    </ul>
+                    <p><strong>Types:</strong></p>
+                    <ul>
+                        <li>Bubble sheet readers</li>
+                        <li>Checkbox recognition systems</li>
+                        <li>Survey form scanners</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="device-card">
+                <img src="OCR.jpg" alt="OCR">
+                <div class="device-card-content">
+                    <h4>📄 OCR</h4>
+                    <p>Optical character reader for text recognition</p>
+                </div>
+                <div class="device-popup">
+                    <h4>📄 OCR</h4>
+                    <p><strong>Description:</strong> OCR (Optical Character Recognition) is a technology that converts images of text into machine-encoded text.</p>
+                    <p><strong>Main Components:</strong></p>
+                    <ul>
+                        <li>Optical scanner</li>
+                        <li>Image processing software</li>
+                        <li>Character recognition algorithms</li>
+                        <li>Text output interface</li>
+                    </ul>
+                    <p><strong>Types:</strong></p>
+                    <ul>
+                        <li>Handwritten text OCR</li>
+                        <li>Printed text OCR</li>
+                        <li>Real-time OCR</li>
+                        <li>Batch processing OCR</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="device-card">
+                <img src="ATM.webp" alt="ATM">
+                <div class="device-card-content">
+                    <h4>🏦 ATM</h4>
+                    <p>Automated teller machine input devices</p>
+                </div>
+                <div class="device-popup">
+                    <h4>🏦 ATM</h4>
+                    <p><strong>Description:</strong> ATM (Automated Teller Machine) input devices include card readers, keypads, and biometric scanners for secure banking transactions.</p>
+                    <p><strong>Main Components:</strong></p>
+                    <ul>
+                        <li>Magnetic stripe card reader</li>
+                        <li>Numeric keypad</li>
+                        <li>Biometric fingerprint scanner</li>
+                        <li>Touch screen interface</li>
+                        <li>Receipt printer (output)</li>
+                    </ul>
+                    <p><strong>Types:</strong></p>
+                    <ul>
+                        <li>Traditional ATMs</li>
+                        <li>Biometric ATMs</li>
+                        <li>Smart card ATMs</li>
+                        <li>Contactless payment ATMs</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="section-nav">
+            <button class="nav-btn prev-btn" onclick="prevSection()">← Previous</button>
+            <button class="nav-btn next-btn" onclick="nextSection()">Next →</button>
+        </div>
+    </section>
+
+    <!-- Output Devices -->
+    <section id="output" class="fade-in">
+        <h2>What Are Output Devices?</h2>
+
+        <h3>Definition:</h3>
+        <p>
+            Output devices are hardware components that display or transmit the results of computer processing
+            to the user. They convert digital signals back into a form that humans can perceive.
+        </p>
+        <P>There are several types of producing the processed information :
+            <ul type ="square">
+                <li>Soft Copy</li>
+                <li>Hard Copy</li>
+                <li>Sound</li>
+            </ul>
+        </P>
+
+        <h3>Characteristics of Output Devices:</h3>
+        <div class="examples">
+            <ul>
+                <li>Convert digital signals into human-perceivable formats</li>
+                <li>Allow users to see or hear the results of processing</li>
+                <li>Can display text, images, video, or audio</li>
+            </ul>
+        </div>
+
+        <h3>Key Output Device Examples</h3>
+        <div class="device-grid">
+            <div class="device-card">
+                <img src="led monitor.jpg" alt="Monitor">
+                <div class="device-card-content">
+                    <h4>📺 Monitor</h4>
+                    <p>Displays visual output from the computer.</p>
+                </div>
+                <div class="device-popup">
+                    <h4>📺 Monitor</h4>
+                    <p><strong>Description:</strong> Monitors show text, images, and video to users in real time.</p>
+                    <p><strong>Main Features:</strong></p>
+                    <ul>
+                        <li>Resolution: HD/Full HD/4K/8K</li>
+                        <li>Refresh rate: 60Hz - 240Hz</li>
+                        <li>Panel types: IPS, TN, VA, OLED</li>
+                        <li>Connectivity: HDMI, DisplayPort, USB-C</li>
+                    </ul>
+                    <p><strong>Use Cases:</strong> Office work, gaming, design, video streaming.</p>
+                </div>
+            </div>
+
+            <div class="device-card">
+                <img src="speakers.jpg" alt="Speaker">
+                <div class="device-card-content">
+                    <h4>🔊 Speaker</h4>
+                    <p>Outputs audio signals for listening.</p>
+                </div>
+                <div class="device-popup">
+                    <h4>🔊 Speaker</h4>
+                    <p><strong>Description:</strong> Speakers convert electronic audio signals into sound waves for users.</p>
+                    <p><strong>Main Features:</strong></p>
+                    <ul>
+                        <li>Stereo and surround sound support</li>
+                        <li>Power output and impedance</li>
+                        <li>Connection types: wired, Bluetooth, optical</li>
+                        <li>Integrated subwoofer for bass and high-fidelity sound</li>
+                    </ul>
+                    <p><strong>Use Cases:</strong> Music listening, movies, gaming, presentations.</p>
+                </div>
+            </div>
+
+            <!-- New Output Devices -->
+            <div class="device-card">
+                <img src="Projector.jfif" alt="Multimedia Projector">
+                <div class="device-card-content">
+                    <h4>📽️ Multimedia Projector</h4>
+                    <p>Displays computer output on large screens for presentations</p>
+                </div>
+                <div class="device-popup">
+                    <h4>📽️ Multimedia Projector</h4>
+                    <p><strong>Description:</strong> A multimedia projector displays computer output on a large screen for presentations and entertainment.</p>
+                    <p><strong>Main Features:</strong></p>
+                    <ul>
+                        <li>High-resolution display (HD, 4K)</li>
+                        <li>Brightness measured in lumens</li>
+                        <li>Connectivity: HDMI, VGA, USB</li>
+                        <li>Lamp or laser light source</li>
+                        <li>Throw distance and screen size compatibility</li>
+                    </ul>
+                    <p><strong>Use Cases:</strong> Business presentations, classroom teaching, home theater, conferences.</p>
+                </div>
+            </div>
+            <div class="device-card">
+                <img src="plotters.png" alt="Plotter">
+                <div class="device-card-content">
+                    <h4>📐 Plotter</h4>
+                    <p>Printer for large-scale vector graphics and drawings</p>
+                </div>
+                <div class="device-popup">
+                    <h4>📐 Plotter</h4>
+                    <p><strong>Description:</strong> A plotter is a computer printer for printing vector graphics, used in engineering and design for precise large-format drawings.</p>
+                    <p><strong>Main Components:</strong></p>
+                    <ul>
+                        <li>Multiple pens or print heads</li>
+                        <li>Large paper feed system</li>
+                        <li>Stepper motors for precise movement</li>
+                        <li>CAD software compatibility</li>
+                    </ul>
+                    <p><strong>Types:</strong></p>
+                    <ul>
+                        <li>Pen plotters (technical drawings)</li>
+                        <li>Inkjet plotters (color graphics)</li>
+                        <li>Cutting plotters (vinyl cutting)</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="device-card">
+                <img src="Impact-Printer.webp" alt="Impact Printer">
+                <div class="device-card-content">
+                    <h4>🖨️ Impact Printer</h4>
+                    <p>Creates text by striking ink ribbon against paper</p>
+                </div>
+                <div class="device-popup">
+                    <h4>🖨️ Impact Printer</h4>
+                    <p><strong>Description:</strong> Impact printers create text and images by striking an ink ribbon against paper using a print head.</p>
+                    <p><strong>Main Components:</strong></p>
+                    <ul>
+                        <li>Print head with pins or type elements</li>
+                        <li>Ink ribbon</li>
+                        <li>Paper feed mechanism</li>
+                        <li>Character set fonts</li>
+                    </ul>
+                    <p><strong>Types:</strong></p>
+                    <ul>
+                        <li>Dot matrix printers</li>
+                        <li>Daisy wheel printers</li>
+                        <li>Line printers</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="device-card">
+                <img src="printers.webp" alt="Non-Impact Printer">
+                <div class="device-card-content">
+                    <h4>🖨️ Non-Impact Printer</h4>
+                    <p>Uses methods other than striking to transfer ink</p>
+                </div>
+                <div class="device-popup">
+                    <h4>🖨️ Non-Impact Printer</h4>
+                    <p><strong>Description:</strong> Non-impact printers use methods other than striking to transfer ink to paper, offering quieter and higher quality printing.</p>
+                    <p><strong>Main Components:</strong></p>
+                    <ul>
+                        <li>Varies by technology (laser, inkjet, thermal)</li>
+                        <li>Toner or ink cartridges</li>
+                        <li>Fusing system (for laser)</li>
+                        <li>Print heads or drums</li>
+                    </ul>
+                    <p><strong>Types:</strong></p>
+                    <ul>
+                        <li>Laser printers (electrophotographic)</li>
+                        <li>Inkjet printers (droplet ejection)</li>
+                        <li>Thermal printers (heat-based)</li>
+                        <li>Solid ink printers</li>
+                    </ul>
+                </div>
+            </div>
+        
+        </div>
+        <div class="section-nav">
+            <button class="nav-btn prev-btn" onclick="prevSection()">← Previous</button>
+            <button class="nav-btn next-btn" onclick="nextSection()">Next →</button>
+        </div>
+    </section>
+
+    <!-- Smart Devices -->
+    <section id="smart" class="fade-in">
+        <h2>Modern Smart Devices</h2>
+        
+        <p>
+            Modern technology has introduced intelligent devices that combine input and output capabilities 
+            with advanced computing, offering new ways to interact with information.
+        </p>
+
+        <h3>🎓 Smart Boards/Interactive Whiteboards</h3>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin: 1.5rem 0;">
+            <div>
+                <img src="Smart Boards.avif" alt="Smart Board" style="width: 100%; border-radius: 12px; box-shadow: 0 8px 25px rgba(0,0,0,0.15);">
+            </div>
+            <div>
+                <p><strong>Description:</strong> Large interactive displays that combine projector, touch sensitivity, and computing power.</p>
+                <div class="examples">
+                    <p><strong>Features:</strong></p>
+                    <ul>
+                        <li>Multi-touch support for multiple users</li>
+                        <li>Built-in annotation tools</li>
+                        <li>Wireless connectivity for sharing content</li>
+                        <li>Gesture recognition</li>
+                        <li>Software for collaboration</li>
+                    </ul>
+                </div>
+                <div class="examples">
+                    <p><strong>Applications:</strong></p>
+                    <ul>
+                        <li>Educational institutions (classrooms)</li>
+                        <li>Corporate board meetings</li>
+                        <li>Training and presentations</li>
+                        <li>Collaborative design studios</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <h3>🥽 VR Headsets (Virtual Reality)</h3>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin: 1.5rem 0;">
+            <div>
+                <img src="vr.png" alt="VR Headset" style="width: 100%; border-radius: 12px; box-shadow: 0 8px 25px rgba(0,0,0,0.15);">
+            </div>
+            <div>
+                <p><strong>Description:</strong> Immersive display devices that create completely virtual environments.</p>
+                <div class="examples">
+                    <p><strong>Key Components:</strong></p>
+                    <ul>
+                        <li>High-resolution dual displays (one per eye)</li>
+                        <li>Motion tracking sensors (accelerometers, gyroscopes)</li>
+                        <li>Hand controllers with buttons and triggers</li>
+                        <li>Audio system (headphones integrated)</li>
+                        <li>Processing unit (PC, console, or standalone)</li>
+                    </ul>
+                </div>
+                <div class="examples">
+                    <p><strong>Applications:</strong></p>
+                    <ul>
+                        <li>Gaming and entertainment</li>
+                        <li>Professional training simulations</li>
+                        <li>Architecture and design visualization</li>
+                        <li>Medical surgery practice</li>
+                        <li>Distance collaboration</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <h3>👓 AR Devices (Augmented Reality)</h3>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin: 1.5rem 0;">
+            <div>
+                <img src="AR.jpeg" alt="AR Device" style="width: 100%; border-radius: 12px; box-shadow: 0 8px 25px rgba(0,0,0,0.15);">
+            </div>
+            <div>
+                <p><strong>Description:</strong> Wearable devices that overlay digital information onto the real world seamlessly.</p>
+                <div class="examples">
+                    <p><strong>Key Features:</strong></p>
+                    <ul>
+                        <li>Transparent displays overlaying real environment</li>
+                        <li>Real-time tracking of surroundings</li>
+                        <li>Hand gesture and voice recognition</li>
+                        <li>Spatial mapping and object detection</li>
+                        <li>Wireless connectivity</li>
+                    </ul>
+                </div>
+                <div class="examples">
+                    <p><strong>Current & Future Applications:</strong></p>
+                    <ul>
+                        <li>Navigation and wayfinding</li>
+                        <li>Industrial maintenance (showing instructions)</li>
+                        <li>Retail and product visualization</li>
+                        <li>Social communication with digital overlays</li>
+                        <li>Educational simulations</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <h3>Additional Smart Devices:</h3>
+        <div class="device-grid">
+            <div class="device-card">
+                <img src="smart watch.jfif" alt="Smartwatch">
+                <div class="device-card-content">
+                    <h4>⌚ Smartwatch</h4>
+                    <p>Wearable with touchscreen and multiple sensors</p>
+                </div>
+                <div class="device-popup">
+                    <h4>⌚ Smartwatch</h4>
+                    <p><strong>Description:</strong> Smartwatches provide time, health tracking, and notifications on your wrist.</p>
+                    <p><strong>Main Features:</strong></p>
+                    <ul>
+                        <li>Heart rate monitoring</li>
+                        <li>Step/activity tracking</li>
+                        <li>Notifications & app alerts</li>
+                        <li>GPS and workout modes</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="device-card">
+                <img src="Smart-speaker.webp" alt="Smart Speaker">
+                <div class="device-card-content">
+                    <h4>🔊 Smart Speaker</h4>
+                    <p>Voice-controlled device with AI assistance</p>
+                </div>
+                <div class="device-popup">
+                    <h4>🔊 Smart Speaker</h4>
+                    <p><strong>Description:</strong> Smart speakers respond to voice commands and can play audio, answer questions, and control smart home devices.</p>
+                    <p><strong>Main Features:</strong></p>
+                    <ul>
+                        <li>Voice assistant integration</li>
+                        <li>Multi-room audio support</li>
+                        <li>Wi-Fi and Bluetooth connectivity</li>
+                        <li>Smart home control</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="device-card">
+                <img src="motion controllers.webp" alt="Motion Controller">
+                <div class="device-card-content">
+                    <h4>🎮 Motion Controllers</h4>
+                    <p>Input devices tracking hand and body movements</p>
+                </div>
+                <div class="device-popup">
+                    <h4>🎮 Motion Controllers</h4>
+                    <p><strong>Description:</strong> Motion controllers translate physical gestures into in-app action for gaming and VR experiences.</p>
+                    <p><strong>Main Features:</strong></p>
+                    <ul>
+                        <li>Position and orientation tracking</li>
+                        <li>Haptic feedback</li>
+                        <li>Gesture recognition</li>
+                        <li>Wireless pairing with consoles or PCs</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="section-nav">
+            <button class="nav-btn prev-btn" onclick="prevSection()">← Previous</button>
+            <button class="nav-btn next-btn" onclick="nextSection()">Next →</button>
+        </div>
+    </section>
+
+    <!-- Future Technologies -->
+    <section id="future" class="fade-in">
+        <h2>Future Technologies</h2>
+        
+        <p>
+            As technology advances, we can expect revolutionary new input and output methods that will 
+            further transform how humans interact with computers.
+        </p>
+
+        <h3>🔮 Emerging Technologies on the Horizon:</h3>
+
+        <h4>Gesture Control & Recognition</h4>
+        <div class="examples">
+            <p><strong>What it is :</strong> Computers recognizing and responding to hand and body movements without contact.</p>
+            <p><strong>Current Status :</strong> Available in VR systems, gaming consoles, and some smartphones</p>
+            <p><strong>Future Potential :</strong></p>
+            <ul>
+                <li>3D gesture recognition in empty space (no device needed)</li>
+                <li>Full body motion capture for gaming and digital avatars</li>
+                <li>Touchless interface for hygiene-critical environments</li>
+                <li>Augmented gesture control combining AR with gestures</li>
+            </ul>
+        </div>
+
+        <h4>🧠 Brain-Computer Interfaces (BCI)</h4>
+        <div class="examples">
+            <p><strong>What it is :</strong> Direct communication between the human brain and computers through neural signals.</p>
+            <p><strong>Current Research :</strong> Companies like Neuralink and CTRL-labs are developing prototypes</p>
+            <p><strong>Future Applications :</strong></p>
+            <ul>
+                <li>Control prosthetic limbs with thought alone</li>
+                <li>Direct access to digital information through thought</li>
+                <li>Communication for paralyzed individuals</li>
+                <li>Enhanced cognitive abilities through computer integration</li>
+                <li>Skill transfer and rapid learning capabilities</li>
+            </ul>
+        </div>
+
+        <h4>🤖 AI-Powered Interaction</h4>
+        <div class="examples">
+            <p><strong>What it is :</strong> Advanced artificial intelligence that understands context, emotion, and intent.</p>
+            <p><strong>Current Examples :</strong> Chat GPT, voice assistants, facial recognition</p>
+            <p><strong>Future Developments :</strong></p>
+            <ul>
+                <li>Context-aware AI that understands user intentions perfectly</li>
+                <li>Emotion recognition for empathetic computing</li>
+                <li>Predictive interaction (AI anticipates user needs)</li>
+                <li>Natural language processing in multiple languages simultaneously</li>
+                <li>AI-mediated human-to-human communication across languages</li>
+            </ul>
+        </div>
+
+        <h4>🔊 Haptic Feedback Technology</h4>
+        <div class="examples">
+            <p><strong>What it is :</strong> Digital devices providing tactile sensations (touch, vibration, pressure).</p>
+            <p><strong>Current Applications :</strong> Smartphone vibrations, gaming controller feedback</p>
+            <p><strong>Future Possibilities :</strong></p>
+            <ul>
+                <li>Full-body haptic suits for immersive VR experiences</li>
+                <li>Touch sensation in virtual environments</li>
+                <li>Temperature feedback in virtual interactions</li>
+                <li>Remote touch communication across distances</li>
+                <li>Medical applications for training surgeons</li>
+            </ul>
+        </div>
+
+        <h4>📡 Neural Sensing Devices</h4>
+        <div class="examples">
+            <p><strong>What it is :</strong> Non-invasive sensors that detect neural signals and brain activity.</p>
+            <p><strong>Potential Uses :</strong></p>
+            <ul>
+                <li>Wearable EEG headsets for mental state monitoring</li>
+                <li>Health tracking based on neural signals</li>
+                <li>Sleep quality improvement through AI monitoring</li>
+                <li>Stress and anxiety detection and response</li>
+                <li>Enhanced focus and productivity optimization</li>
+            </ul>
+        </div>
+
+        <h4>🌐 Immersive Spatial Computing</h4>
+        <div class="examples">
+            <p><strong>What it is :</strong> Environments where physical and digital worlds fully merge seamlessly.</p>
+            <p><strong>Expected Features :</strong></p>
+            <ul>
+                <li>Persistent digital objects in physical space</li>
+                <li>Real-time collaboration across the globe in shared spaces</li>
+                <li>Spatial audio with object-specific sound</li>
+                <li>Seamless transition between AR and VR</li>
+                <li>Mixed reality work environments</li>
+            </ul>
+        </div>
+
+        <h4>🔐 Biometric Evolution</h4>
+        <div class="examples">
+            <p><strong>Advanced Biometric Systems :</strong></p>
+            <ul>
+                <li>Continuous biometric verification (not just at login)</li>
+                <li>Behavioral biometrics (typing patterns, walking style)</li>
+                <li>Multi-modal biometric systems combining several sensors</li>
+                <li>Implantable biometric chips for secure identification</li>
+                <li>Emotional biometrics for devices that understand user feelings</li>
+            </ul>
+        </div>
+        <div class="section-nav">
+            <button class="nav-btn prev-btn" onclick="prevSection()">← Previous</button>
+            <button class="nav-btn next-btn" onclick="nextSection()">Next →</button>
+        </div>
+    </section>
+
+    <!-- Advantages -->
+    <section id="advantages" class="fade-in">
+        <h2>Advantages of Input/Output Devices</h2>
+        
+        <h3>Advantages of Input Devices :</h3>
+        <div class="advantages-list">
+            <div class="advantage-item">
+                <h4>User Control & Interaction</h4>
+                <p>Enable direct control over computer functions and applications, giving users full command over their computing experience.</p>
+            </div>
+            <div class="advantage-item">
+                <h4>Speed & Efficiency</h4>
+                <p>Modern input devices allow rapid data entry and command execution, significantly increasing productivity.</p>
+            </div>
+            <div class="advantage-item">
+                <h4>Accessibility</h4>
+                <p>Various input device options (voice, touch, biometric) make computers accessible to people with different abilities.</p>
+            </div>
+            <div class="advantage-item">
+                <h4>Ease of Learning</h4>
+                <p>Familiar input methods (like keyboards and mice) make computers more intuitive for new users.</p>
+            </div>
+            <div class="advantage-item">
+                <h4>Flexibility</h4>
+                <p>Multiple input options allow users to switch between devices based on their current needs.</p>
+            </div>
+            <div class="advantage-item">
+                <h4>Data Capture</h4>
+                <p>Input devices like scanners and cameras enable digitization of physical information.</p>
+            </div>
+            <div class="advantage-item">
+                <h4>Wireless Convenience</h4>
+                <p>Wireless input devices reduce cable clutter and provide mobility around the workspace.</p>
+            </div>
+            <div class="advantage-item">
+                <h4>Security Features</h4>
+                <p>Biometric input devices enhance security by providing unique, difficult-to-forge authentication methods.</p>
+            </div>
+        </div>
+
+        <h3>Advantages of Output Devices :</h3>
+        <div class="advantages-list">
+            <div class="advantage-item">
+                <h4>Information Visualization</h4>
+                <p>Display devices convert complex data into visual formats that humans can easily understand and interpret.</p>
+            </div>
+            <div class="advantage-item">
+                <h4>Communication</h4>
+                <p>Output devices enable communication of information to multiple people through displays and speakers.</p>
+            </div>
+            <div class="advantage-item">
+                <h4>Quality Assurance</h4>
+                <p>Monitors and printers allow verification that processing and data output are correct before use.</p>
+            </div>
+            <div class="advantage-item">
+                <h4>Physical Records</h4>
+                <p>Printers create tangible documents that can be stored, signed, and referenced without digital access.</p>
+            </div>
+            <div class="advantage-item">
+                <h4>Immersive Experience</h4>
+                <p>Modern devices like VR headsets and 3D displays create engaging, immersive user experiences.</p>
+            </div>
+            <div class="advantage-item">
+                <h4>Accessibility for Disabled</h4>
+                <p>Screen readers and audio output enable people with visual impairments to use computers effectively.</p>
+            </div>
+            <div class="advantage-item">
+                <h4>Real-time Feedback</h4>
+                <p>Immediate visual and audio output helps users understand system status and respond appropriately.</p>
+            </div>
+            <div class="advantage-item">
+                <h4>Scalable Presentation</h4>
+                <p>Projectors and large displays allow effective presentation of information to large audiences.</p>
+            </div>
+        </div>
+
+        <h3>Combined Advantages of I/O Systems :</h3>
+        <div class="examples">
+            <ul>
+                <li><strong>Complete Information Cycle:</strong> Input-Process-Output cycle enables complete data handling</li>
+                <li><strong>Human-Computer Interaction:</strong> Together they create meaningful dialogue between users and machines</li>
+                <li><strong>Feedback Loop:</strong> Output provides feedback that can inform future input decisions</li>
+                <li><strong>Automation:</strong> I/O devices enable automated processes that reduce manual intervention</li>
+                <li><strong>Remote Control:</strong> I/O devices enable operation of systems from remote locations</li>
+                <li><strong>Data Documentation:</strong> Input captures data, output documents results</li>
+                <li><strong>System Monitoring:</strong> Continuous I/O monitoring allows system health tracking</li>
+                <li><strong>Enhanced Decision Making:</strong> Quality I/O enables informed decision-making processes</li>
+            </ul>
+        </div>
+        <div class="section-nav">
+            <button class="nav-btn prev-btn" onclick="prevSection()">← Previous</button>
+            <button class="nav-btn next-btn" onclick="nextSection()">Next →</button>
+        </div>
+    </section>
+
+    <!-- Conclusion -->
+    <section id="conclusion" class="fade-in">
+        <h2>Conclusion</h2>
+        
+        <h3>Summary of Key Points :</h3>
+        <div class="examples">
+            <ul>
+                <li>Computer hardware consists of input devices, processing units, output devices, and storage</li>
+                <li>Input devices capture user commands and data through keyboards, mice, microphones, and more</li>
+                <li>Output devices display results through monitors, speakers, printers, and projectors</li>
+                <li>Technology has evolved from wired connections to seamless wireless communication</li>
+                <li>A device that once required large ports and cables can now connect wirelessly across distance</li>
+                <li>Modern smart devices combine input, output, and processing in integrated packages</li>
+                <li>Future technologies promise even more intuitive interaction through gestures, voice, and neural interfaces</li>
+            </ul>
+        </div>
+
+        <h3>The Future of Human-Computer Interaction :</h3>
+        <p>
+            As we move forward, input and output devices will become increasingly sophisticated, intuitive, and seamlessly 
+            integrated into our daily lives. The boundary between input and output will blur as devices become bidirectional 
+            and context-aware. Augmented reality, virtual reality, brain-computer interfaces, and artificial intelligence 
+            will redefine how we interact with digital information.
+        </p>
+
+        <p>
+            The evolution from punch cards to gesture recognition represents humanity's continuous drive to make computers 
+            more natural extensions of ourselves. Today's students will lead tomorrow's innovation in these technologies, 
+            making this understanding of I/O devices and computer hardware fundamental to their future careers.
+        </p>
+
+        <h3>Why This Matters :</h3>
+        <div class="examples">
+            <ul>
+                <li>Understanding I/O devices is essential for IT professionals and students</li>
+                <li>Businesses depend on appropriate I/O devices for productivity and security</li>
+                <li>Citizens should understand how their personal devices interface with data</li>
+                <li>Future innovation will build upon current I/O technology foundations</li>
+                <li>Accessibility depends on diverse input and output device options</li>
+            </ul>
+        </div>
+
+        <h3>Final Thoughts :</h3>
+        <p style="font-size: 1.2rem; font-weight: bold; color: #667eea; margin-top: 2rem; padding: 1.5rem; background: #f0f4ff; border-radius: 8px;">
+            "The most important innovation is not the device itself, but the connection it creates between human intent and digital execution. 
+            As technology advances, we move closer to making that connection invisible, natural, and immediate."
+        </p>
+        <div class="section-nav">
+            <button class="nav-btn prev-btn" onclick="prevSection()">← Previous</button>
+            <button class="nav-btn next-btn" onclick="nextSection()">Next →</button>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section id="team" class="fade-in">
+        <h2>TechTalk Titans</h2>
+        
+        <p style=" text-align: center; font-size: 1.2rem; margin-bottom: 2rem;">
+            Meet the innovative minds behind this presentation - the TechTalk Titans team!
+        </p>
+
+        <div class="team-grid">
+            <div class="team-member">
+                <h4>Dulana Henuka Abisheka</h4>
+                <p>SA26610110</p>
+            </div>
+            <div class="team-member">
+                <h4>Yadeesha Lokugamage</h4>
+                <p>SA26610100</p>
+            </div>
+            <div class="team-member">
+                <h4>Kaveen Senarathna</h4>
+                <p>SA26610037</p>
+            </div>
+            <div class="team-member">
+                <h4>Fathima Farah Hafildeen</h4>
+                <p>NIC - 200581604734</p>
+            </div>
+            <div class="team-member">
+                <h4>Kovindi Himansa</h4>
+                <p>SA25610481</p>
+            </div>
+            <div class="team-member">
+                <h4>Krishni Kawindi</h4>
+                <p>NIC - 200582003853</p>
+            </div>
+        </div>
+
+        <div style="margin-top: 3rem; padding: 2rem; background: #051339; border-radius: 8px; text-align: center;">
+            <p><strong>Presentation Date :</strong> April 4, 2026</p>
+            <p><strong>Subject :</strong> Computer Fundamentals - Computer Hardware - Input & Output Devices</p>
+            <p style="margin-top: 1rem; font-size: 0.95rem; color: #666;">
+                
+            </p>
+        </div>
+        <div class="section-nav">
+            <button class="nav-btn prev-btn" onclick="prevSection()">← Previous</button>
+            <button class="nav-btn next-btn" onclick="nextSection()" disabled>Next →</button>
+        </div>
+    </section>
+
+    <script>
+        const sectionIds = ['home', 'hardware', 'system', 'input', 'output', 'smart', 'future', 'advantages', 'conclusion', 'team'];
+
+        function setActiveNav(sectionId) {
+            const navLinks = document.querySelectorAll('nav a');
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('onclick') && link.getAttribute('onclick').includes(`showSection('${sectionId}')`)) {
+                    link.classList.add('active');
+                }
+            });
+        }
+
+        function showSection(sectionId) {
+            const sections = document.querySelectorAll('section');
+            sections.forEach(section => {
+                section.classList.remove('active');
+            });
+
+            const selectedSection = document.getElementById(sectionId);
+            if (selectedSection) {
+                selectedSection.classList.add('active');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                setActiveNav(sectionId);
+            }
+
+            const navList = document.getElementById('nav-links');
+            if (window.innerWidth <= 1024 && navList.classList.contains('open')) {
+                navList.classList.remove('open');
+            }
+        }
+
+        function toggleNav() {
+            const navList = document.getElementById('nav-links');
+            const navToggle = document.querySelector('.nav-toggle');
+            navList.classList.toggle('open');
+            navToggle.classList.toggle('open');
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            showSection('home');
+
+            // Close hamburger menu when clicking outside
+            document.addEventListener('click', function(e) {
+                const navList = document.getElementById('nav-links');
+                const navToggle = document.querySelector('.nav-toggle');
+                if (!navList.contains(e.target) && !navToggle.contains(e.target)) {
+                    navList.classList.remove('open');
+                    navToggle.classList.remove('open');
+                }
+            });
+
+            const navLinks = document.querySelectorAll('#nav-links a');
+            navLinks.forEach((link, index) => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    if (index < sectionIds.length) {
+                        showSection(sectionIds[index]);
+                    }
+                    // Close the hamburger menu after clicking a link
+                    const navList = document.getElementById('nav-links');
+                    const navToggle = document.querySelector('.nav-toggle');
+                    navList.classList.remove('open');
+                    navToggle.classList.remove('open');
+                });
+            });
+
+            window.addEventListener('scroll', function() {
+                const scrolled = window.scrollY;
+                const nav = document.querySelector('nav');
+                if (scrolled > 60) {
+                    nav.style.background = 'rgba(26, 26, 46, 0.95)';
+                    nav.style.backdropFilter = 'blur(5px)';
+                } else {
+                    nav.style.background = 'linear-gradient(135deg, #1a1a2e 0%, #16213e 100%)';
+                    nav.style.backdropFilter = 'none';
+                }
+
+                const scrollProgress = (scrolled / (document.documentElement.scrollHeight - window.innerHeight)) * 100;
+                const progressBar = document.getElementById('progress-bar');
+                if (progressBar) {
+                    progressBar.style.width = `${Math.min(100, Math.max(0, scrollProgress))}%`;
+                }
+            });
+        });
+
+        document.addEventListener('keydown', function(event) {
+            const current = document.querySelector('section.active');
+            const currentIndex = sectionIds.indexOf(current.id);
+
+            if (event.key === 'ArrowRight') {
+                if (currentIndex < sectionIds.length - 1) {
+                    showSection(sectionIds[currentIndex + 1]);
+                }
+            } else if (event.key === 'ArrowLeft') {
+                if (currentIndex > 0) {
+                    showSection(sectionIds[currentIndex - 1]);
+                }
+            }
+        });
+
+        function prevSection() {
+            const current = document.querySelector('section.active');
+            const currentIndex = sectionIds.indexOf(current.id);
+            if (currentIndex > 0) {
+                showSection(sectionIds[currentIndex - 1]);
+            }
+        }
+
+        function nextSection() {
+            const current = document.querySelector('section.active');
+            const currentIndex = sectionIds.indexOf(current.id);
+            if (currentIndex < sectionIds.length - 1) {
+                showSection(sectionIds[currentIndex + 1]);
+            }
+        }
+
+        function toggleSystemImage() {
+            const img = document.getElementById('systemImage');
+            if (img.src.includes('components_of_computer.jpg')) {
+                img.src = 'components_of_computer.webp'; // Change this to your second image filename
+            } else {
+                img.src = 'components_of_computer.jpg';
+            }
+        }
+    </script>
+</body>
+</html>
